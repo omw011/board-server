@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="boardMapper">  
+  <select id="selectList">
+    <![CDATA[
+        select * from board order by write_date desc
+    ]]>
+  </select>
+  <insert id="insertArticle">
+    <![CDATA[
+        insert into board (title, content, write_date, write_id)
+        values (#{in_title}, #{in_content}, default, #{in_write_id})
+    ]]>
+  </insert>
+  <update id="updateArticle">
+    <![CDATA[
+        update board
+        set title=#{title}, content=#{content}, write_date=default, write_id=#{write_id}
+        where article_no = #{article_no}
+    ]]>
+  </update>
+  <delete id="deleteArticle">
+    <![CDATA[
+        delete from board
+        where article_no=#{article_no}
+    ]]>
+  </delete>
+</mapper>
